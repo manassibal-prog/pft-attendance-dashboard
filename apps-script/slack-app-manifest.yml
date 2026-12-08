@@ -1,0 +1,25 @@
+# Paste this into https://api.slack.com/apps  ->  Create New App  ->  From a manifest  (YAML tab).
+# It creates the "PFT Attendance" bot that sends the leave-request direct messages. No secrets in here.
+display_information:
+  name: PFT Attendance
+  description: Leave request notifications for the Partner Follow-up Team
+  background_color: "#ec1c7a"
+features:
+  app_home:
+    home_tab_enabled: false
+    messages_tab_enabled: true
+    messages_tab_read_only_enabled: true
+  bot_user:
+    display_name: PFT Attendance
+    always_online: false
+oauth_config:
+  scopes:
+    bot:
+      - chat:write         # send the DMs and edit its own messages
+      - im:write           # open a DM with a person
+      - users:read         # needed together with the next one
+      - users:read.email   # find a person from their official email
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

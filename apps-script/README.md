@@ -52,6 +52,20 @@ code — display only, the office-range rule still follows the Roster tab. See t
 Responses are always JSON; errors come back as `{ "error": "..." }` rather
 than an HTTP error status.
 
+### Slack notifications for leave
+
+A Slack bot ("PFT Attendance", created from [`slack-app-manifest.yml`](slack-app-manifest.yml))
+sends direct messages, finding people by official email: the advisor gets
+"Request raised" when they submit and the decision as a **reply in that same
+thread**; each approver listed in Settings → **Leave Approver Emails** gets
+"Approval needed" (button opens the dashboard), and that message is edited when
+the request is decided. It runs after the request is saved and never makes a
+request fail. Off until set up: sheet menu **Attendance Tool → Set up Slack
+notifications** asks for the bot token (kept in the script's private properties,
+never in the sheet or the code), adds the Settings rows **Leave Slack
+Notifications** (On/Off) and **Leave Approver Emails**, and DMs the owner a test.
+Where the messages live is stored in column 12 of the Leave Requests tab.
+
 ## Setup (~10 minutes)
 
 1. Open the Sheet → **Extensions → Apps Script**.

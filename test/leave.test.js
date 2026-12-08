@@ -78,7 +78,7 @@ t('first use creates the Leave Requests tab with its headers and returns an empt
   const env = makeEnv();
   assertEq(env.leaveRows(), null);
   assertEq(env.mine('asha@wiom.in'), []);
-  assertEq(env.leaveRows()[0], ['Request ID', 'Submitted At', 'Emp ID', 'Employee Name', 'Email', 'Date', 'Type', 'Note', 'Status', 'Decided By', 'Decided At']);
+  assertEq(env.leaveRows()[0], ['Request ID', 'Submitted At', 'Emp ID', 'Employee Name', 'Email', 'Date', 'Type', 'Note', 'Status', 'Decided By', 'Decided At', 'Slack Thread (auto)']);
 });
 
 t('a request is saved as Pending, with the type spelled out for whoever reads the sheet', () => {
